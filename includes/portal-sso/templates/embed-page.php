@@ -52,11 +52,18 @@ $lang = get_bloginfo( 'language' );
 			<a href="<?php echo esc_url( $config['homeUrl'] ); ?>"><?php echo esc_html__( 'Back to lalia-berlin.com', 'lalia' ); ?></a>
 		</div>
 	</div>
+	<?php
+	// The zone is on another origin (erp.lalia-berlin.com), so a browser hands it a
+	// device permission only when this frame delegates it. Without `microphone`
+	// every speaking task in the course materials is refused at once, before the
+	// learner is asked (L20-1477, fault W1). `fullscreen` is for the whiteboard and
+	// videos, `autoplay` for audio players. Each applies to the frame's own origin only.
+	?>
 	<iframe id="lalia-portal-frame"
 		src="<?php echo esc_url( $portal_src ); ?>"
 		title="<?php echo esc_attr__( 'My LALIA', 'lalia' ); ?>"
 		referrerpolicy="strict-origin"
-		allow="clipboard-write"></iframe>
+		allow="clipboard-write; microphone; fullscreen; autoplay"></iframe>
 	<script>window.LALIA_PORTAL_EMBED = <?php echo wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>;</script>
 	<script><?php echo $bridge_js; // phpcs:ignore WordPress.Security.EscapeOutput -- static plugin asset, not user data. ?></script>
 </body>
