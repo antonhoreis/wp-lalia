@@ -10,6 +10,10 @@
  *                  reload   portal session expired → reload this page, which
  *                           mints a fresh handoff token if WordPress is still
  *                           logged in (else lands on the login screen)
+ *                  title    `title`: what the open portal page is called →
+ *                           this tab's title, so a link copied from it reads
+ *                           "Novice 3 - Zimmer beschreiben"; null → our own
+ *                           title again
  *   page → frame   logout   WordPress session ended (seen by the heartbeat) →
  *                           portal revokes its ERP session
  *
@@ -32,6 +36,8 @@
   var RELOAD_GUARD_MS = 30000;
   var LOGOUT_GRACE_MS = 400;
   var stopped = false;
+  var OWN_TITLE = document.title;
+  var MAX_TITLE = 200;
 
   // ── overlay ──────────────────────────────────────────────────────────────
 
@@ -101,6 +107,12 @@
         // Leave the zone, keep the sessions: back to the site's own home.
         stopped = true;
         window.location.assign(cfg.homeUrl);
+        break;
+      case "title":
+        document.title =
+          typeof d.title === "string" && d.title
+            ? d.title.slice(0, MAX_TITLE)
+            : OWN_TITLE;
         break;
       default:
         break;
